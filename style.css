@@ -556,3 +556,10 @@ button {
     padding: 45px 5%;
   }
 }
+
+/* SAUDI FASHION finishing touches */
+.main-button,.header-btn{animation:sfFloat 4.5s ease-in-out infinite}
+@keyframes sfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+a,button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e9b94e;outline-offset:3px}
+::selection{background:#7b4b9e;color:#fff}
