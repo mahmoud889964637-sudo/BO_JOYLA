@@ -4,101 +4,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090610">
 <title>لوحة الإدارة | SAUDI FASHION</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.admin-page{max-width:1100px;margin:35px auto;padding:20px}
-.admin-title{margin-bottom:25px}
-.admin-title h1{font-size:28px}
-.admin-title p{color:#777}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
-.stat-card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 15px #00000008}
-.stat-card span{color:#777;font-size:13px}
-.stat-card h2{color:#b58a49;margin-top:8px}
-.orders-box{background:white;padding:20px;border-radius:12px;overflow-x:auto}
-.orders-box h2{margin-bottom:18px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:13px;text-align:right;border-bottom:1px solid #eee}
-th{background:#f8f7f4}
-.status{padding:6px 10px;border-radius:20px;background:#eee;font-size:12px}
-#admin-message{margin:15px 0;color:#777}
-.logout{background:#151515;color:white;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;font-family:inherit}
-@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+.admin-page {
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 20px;
+  min-height: 70vh;
+}
+
+.admin-title {
+  background: linear-gradient(120deg,#28163a,#100b18);
+  border: 1px solid #8052a3;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.admin-title h1 {
+  color: #f2c75c;
+  margin-bottom: 10px;
+}
+
+.admin-title p {
+  color: #c8bfd4;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: linear-gradient(145deg,#21152d,#100b18);
+  border: 1px solid #563875;
+  padding: 22px;
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 7px 20px #0004;
+}
+
+.stat-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.stat-card span {
+  color: #c8bfd4;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  color: #f2c75c;
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+.orders-box {
+  background: linear-gradient(145deg,#21152d,#100b18);
+  border: 1px solid #8052a3;
+  padding: 23px;
+  border-radius: 17px;
+  color: white;
+  overflow-x: auto;
+}
+
+.orders-box h2 {
+  color: #f2c75c;
+  margin-bottom: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,td {
+  padding: 14px;
+  text-align: right;
+  border-bottom: 1px solid #493357;
+}
+
+th {
+  color: #f2c75c;
+  background: #291a38;
+}
+
+td {
+  color: #e5d8ed;
+}
+
+#admin-message {
+  padding: 15px;
+  margin: 15px 0;
+  background: #171020;
+  border: 1px solid #563875;
+  border-radius: 10px;
+  color: #c8bfd4;
+  line-height: 1.8;
+}
+
+.logout {
+  background: linear-gradient(100deg,#8050b3,#b18a3d);
+  color: white;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.logout:disabled {
+  opacity: .6;
+}
+
+.admin-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.shortcut-card {
+  display: block;
+  text-decoration: none;
+  color: white;
+  background: #191122;
+  border: 1px solid #563875;
+  border-radius: 13px;
+  padding: 20px;
+  transition: .2s;
+}
+
+.shortcut-card:hover {
+  border-color: #f2c75c;
+  transform: translateY(-3px);
+}
+
+.shortcut-card strong {
+  display: block;
+  color: #f2c75c;
+  margin-bottom: 8px;
+}
+
+.shortcut-card span {
+  font-size: 13px;
+  color: #c8bfd4;
+}
+
+@media(max-width:750px) {
+  .admin-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .admin-shortcuts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:420px) {
+  .admin-page {
+    padding: 12px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header class="header">
-<a href="index.html" class="logo">SAUDI <span>FASHION</span></a>
-<button class="logout" id="logout-button">تسجيل الخروج</button>
+  <a href="index.html" class="logo">SAUDI <span>FASHION</span></a>
+  <button class="logout" id="logout-button">تسجيل الخروج ↗</button>
 </header>
 
 <main class="admin-page">
 
-<div class="admin-title">
-<h1>👑 لوحة إدارة المتجر</h1>
-<p>مرحبًا بك في إدارة SAUDI FASHION</p>
-</div>
+  <section class="admin-title">
+    <h1>👑 لوحة إدارة المتجر</h1>
+    <p>مرحبًا بك في مركز إدارة SAUDI FASHION</p>
+  </section>
 
-<div class="admin-stats">
-<div class="stat-card">
-<span>إجمالي الطلبات</span>
-<h2 id="total-orders">0</h2>
-</div>
-<div class="stat-card">
-<span>طلبات جديدة</span>
-<h2 id="pending-orders">0</h2>
-</div>
-<div class="stat-card">
-<span>قيد التنفيذ</span>
-<h2 id="processing-orders">0</h2>
-</div>
-<div class="stat-card">
-<span>طلبات مكتملة</span>
-<h2 id="completed-orders">0</h2>
-</div>
-</div>
+  <section class="admin-stats">
 
-<div class="orders-box">
-<h2>📦 أحدث الطلبات</h2>
-<div id="admin-message">جارٍ التحقق من تسجيل الدخول...</div>
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <span>إجمالي الطلبات</span>
+      <h2 id="total-orders">—</h2>
+    </div>
 
-<table>
-<thead>
-<tr>
-<th>رقم الطلب</th>
-<th>العميل</th>
-<th>الإجمالي</th>
-<th>الحالة</th>
-</tr>
-</thead>
-<tbody id="orders-table"></tbody>
-</table>
-</div>
+    <div class="stat-card">
+      <div class="stat-icon">🆕</div>
+      <span>طلبات جديدة</span>
+      <h2 id="pending-orders">—</h2>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🚚</div>
+      <span>قيد التنفيذ</span>
+      <h2 id="processing-orders">—</h2>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <span>طلبات مكتملة</span>
+      <h2 id="completed-orders">—</h2>
+    </div>
+
+  </section>
+
+  <section class="admin-shortcuts">
+
+    <a href="index.html" class="shortcut-card">
+      <strong>🏠 واجهة المتجر</strong>
+      <span>عرض الصفحة الرئيسية</span>
+    </a>
+
+    <a href="products.html" class="shortcut-card">
+      <strong>🛍️ المنتجات</strong>
+      <span>معاينة المنتجات المعروضة</span>
+    </a>
+
+    <a href="cart.html" class="shortcut-card">
+      <strong>🛒 سلة المشتريات</strong>
+      <span>معاينة تجربة التسوق</span>
+    </a>
+
+  </section>
+
+  <section class="orders-box">
+    <h2>📋 أحدث الطلبات</h2>
+
+    <div id="admin-message">
+      جارٍ التحقق من صلاحيات حسابك...
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>رقم الطلب</th>
+          <th>العميل</th>
+          <th>الإجمالي</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+
+      <tbody id="orders-table"></tbody>
+    </table>
+  </section>
 
 </main>
+
+<footer class="footer">
+  <h3>SAUDI FASHION 👑</h3>
+  <p>إدارة متجرك بكل سهولة وأناقة ✨</p>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <script>
-async function loadAdmin(){
+async function loadAdmin() {
+  const message = document.getElementById("admin-message");
+  const logoutButton = document.getElementById("logout-button");
 
-const message=document.getElementById("admin-message");
-const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  try {
+    if (
+      typeof supabaseClient === "undefined" ||
+      !supabaseClient.auth
+    ) {
+      throw new Error("تعذر الاتصال بـ Supabase.");
+    }
 
-if(authError || !user){
-window.location.href="login.html";
-return;
-}
+    const { data: sessionData, error: authError } =
+      await supabaseClient.auth.getUser();
 
-message.textContent="تم التحقق من تسجيل الدخول، لكن عرض الطلبات يحتاج إلى ربط جدول الطلبات والتحقق من صلاحيات المالك في قاعدة البيانات.";
+    if (authError || !sessionData.user) {
+      window.location.replace("login.html");
+      return;
+    }
 
-document.getElementById("logout-button").addEventListener("click",async()=>{
-await supabaseClient.auth.signOut();
-window.location.href="login.html";
-});
+    const { data: isOwner, error: ownerError } =
+      await supabaseClient.rpc("is_store_owner");
 
+    if (ownerError) {
+      throw new Error("تعذر التحقق من صلاحيات المالك: " + ownerError.message);
+    }
+
+    if (isOwner !== true) {
+      message.textContent = "هذا الحساب ليس لديه صلاحية إدارة المتجر.";
+      message.style.color = "#ff8585";
+
+      await supabaseClient.auth.signOut();
+
+      setTimeout(() => {
+        window.location.replace("login.html");
+      }, 2000);
+
+      return;
+    }
+
+    message.textContent =
+      "تم التحقق من حساب المالك بنجاح ✅ — لوحة الإدارة جاهزة.";
+
+    message.style.color = "#65d99a";
+
+    logoutButton.addEventListener("click", async function() {
+      logoutButton.disabled = true;
+
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        message.textContent = "تعذر تسجيل الخروج: " + error.message;
+        logoutButton.disabled = false;
+        return;
+      }
+
+      window.location.replace("login.html");
+    });
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = "#ff8585";
+  }
 }
 
 loadAdmin();
