@@ -24,6 +24,22 @@
 .showcase-copy{position:relative;z-index:2}.showcase-copy small{color:#e9b94e;letter-spacing:3px;font-weight:900}.showcase-copy h2{font-size:clamp(27px,4vw,48px);line-height:1.3;margin:15px 0;color:#fff}.showcase-copy p{color:#d0c6d8;line-height:2;font-size:16px}.showcase-price{font-size:29px;font-weight:900;color:#f1cf80;margin:18px 0}.showcase-buy{display:inline-block;background:linear-gradient(110deg,#8050b3,#b18a3d);color:white;border:1px solid #e9c46a;border-radius:30px;padding:12px 28px;font-weight:900}
 .showcase-empty{min-height:250px;display:grid;place-items:center;text-align:center;color:#d0c6d8;padding:30px}
 @media(max-width:760px){.product-showcase{padding:24px 13px 34px}.showcase-heading{margin-bottom:18px}.showcase-slide{grid-template-columns:1fr;gap:15px;margin-bottom:17px;padding:13px;border-radius:20px}.showcase-visual{height:clamp(230px,70vw,340px);padding:10px}.showcase-copy{text-align:center;padding:4px 8px 10px}.showcase-copy h2{font-size:25px;margin:7px 0}.showcase-copy p{font-size:13px;line-height:1.8}.showcase-price{font-size:23px;margin:8px 0}.showcase-buy{padding:10px 24px}}
+ 
+/* Motion polish: elegant, accessible reveal and automatic product carousel */
+.product-showcase{position:relative}
+.showcase-track{position:relative;max-width:1180px;margin:auto;min-height:clamp(360px,42vw,520px)}
+.showcase-track .showcase-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transform:translateX(24px) scale(.985);transition:opacity .65s ease,transform .65s ease,visibility .65s}
+.showcase-track .showcase-slide.is-active{position:relative;opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+.showcase-arrow{position:absolute;z-index:5;top:54%;width:42px;height:42px;border:1px solid #e9b94e;border-radius:50%;background:#21102d;color:#f5d17c;font-size:27px;cursor:pointer;box-shadow:0 5px 18px #0008}
+.showcase-prev{right:clamp(4px,2vw,28px)}.showcase-next{left:clamp(4px,2vw,28px)}
+.showcase-dots{display:flex;justify-content:center;gap:9px;margin:16px auto 0}
+.showcase-dot{width:9px;height:9px;border:0;border-radius:50%;background:#796785;padding:0;cursor:pointer;transition:.25s}
+.showcase-dot.active{width:27px;border-radius:10px;background:#e9b94e}
+.home-cats,.home-note,.sf-trust,.catalog-head{animation:sectionRise .8s both}
+@keyframes sectionRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.showcase-track{min-height:580px}.showcase-track .showcase-slide{position:absolute;grid-template-columns:1fr}.showcase-track .showcase-slide.is-active{position:relative}.showcase-arrow{top:39%;width:35px;height:35px;font-size:22px}.showcase-prev{right:2px}.showcase-next{left:2px}}
+@media(prefers-reduced-motion:reduce){.showcase-track .showcase-slide,.home-cats,.home-note,.sf-trust,.catalog-head{animation:none!important;transition:none!important}}
+
 </style>
 <style>
 .sf-topbar{min-height:42px;padding:7px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#050407;color:#f4d17a;border-bottom:1px solid #8c18c7;font-size:13px;font-weight:800}
@@ -87,8 +103,19 @@
    const {data,error}=await supabaseClient.from('products').select('id,name,description,price,image_url').eq('is_active',true).gt('stock',0).not('image_url','is',null).order('created_at',{ascending:false}).limit(8);
    if(error)throw error;const items=(data||[]).filter(x=>x.image_url);
    if(!items.length){root.innerHTML='<div class="showcase-empty">أضف منتجات بصورها من لوحة الإدارة لتظهر هنا.</div>';return}
-   root.innerHTML='<div class="showcase-heading"><small>SAUDI FASHION COLLECTION</small><h2>اختيارات مميزة ليك</h2><p>تصفح أحدث المنتجات — كل المنتجات ظاهرة تحت بعض</p></div>';
-   items.forEach(p=>root.appendChild(makeCard(p)));
+   root.innerHTML='<div class="showcase-heading"><small>SAUDI FASHION COLLECTION</small><h2>اختيارات مميزة ليك</h2><p>منتجات بتتحرك تلقائيًا — اسحب أو استخدم الأسهم للتصفح</p></div><div class="showcase-track" id="showcase-track"></div><div class="showcase-dots" id="showcase-dots" aria-label="التنقل بين المنتجات"></div>';
+   const track=root.querySelector('#showcase-track'),dots=root.querySelector('#showcase-dots');
+   items.forEach((p,i)=>{const card=makeCard(p);card.classList.toggle('is-active',i===0);track.appendChild(card);const dot=document.createElement('button');dot.type='button';dot.className='showcase-dot'+(i===0?' active':'');dot.setAttribute('aria-label','عرض المنتج '+(i+1));dot.addEventListener('click',()=>show(i));dots.appendChild(dot)});
+   let current=0,timer;
+   function show(n){current=(n+items.length)%items.length;track.querySelectorAll('.showcase-slide').forEach((el,i)=>el.classList.toggle('is-active',i===current));dots.querySelectorAll('button').forEach((el,i)=>el.classList.toggle('active',i===current))}
+   function next(){show(current+1)}
+   function pause(){clearInterval(timer)}
+   function play(){pause();if(items.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(next,4200)}
+   root.querySelector('.showcase-next')?.addEventListener('click',()=>{next();play()});
+   root.querySelector('.showcase-prev')?.addEventListener('click',()=>{show(current-1);play()});
+   root.addEventListener('mouseenter',pause);root.addEventListener('mouseleave',play);
+   root.addEventListener('touchstart',pause,{passive:true});root.addEventListener('touchend',play,{passive:true});
+   play();
   }catch(e){console.error('Product showcase:',e);root.innerHTML='<div class="showcase-empty">تعذر تحميل المنتجات الآن. يمكنك تصفح المنتجات من القائمة.</div>'}
  }
  start();
