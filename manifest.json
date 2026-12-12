@@ -1,4 +1,3 @@
-
 {
   "name": "SAUDI FASHION",
   "short_name": "SAUDI FASHION",
@@ -7,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f8f7f4",
-  "theme_color": "#151515",
+  "background_color": "#090610",
+  "theme_color": "#090610",
   "lang": "ar",
   "dir": "rtl"
 }
