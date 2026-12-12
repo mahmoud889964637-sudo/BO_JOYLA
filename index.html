@@ -97,6 +97,42 @@
 @media(max-width:600px){.product-showcase{padding:32px 10px 42px}.showcase-orbit-stage{gap:7px;min-height:230px}.showcase-orbit-slot{width:31vw}.showcase-orbit-ring{width:29vw;min-width:94px;padding:5px}.showcase-orbit-inner{border-width:3px}.showcase-placeholder{font-size:19px;gap:4px}.showcase-placeholder b{font-size:11px}.showcase-placeholder small{font-size:9px}.showcase-orbit-name{font-size:11px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.showcase-orbit-slot,.showcase-orbit-ring,.showcase-water-bubble{animation:none!important}}
 </style>
+
+<style>
+/* Larger vertical floating featured circles */
+#product-showcase .showcase-orbit-stage{
+  width:100%;max-width:760px;min-height:0;margin:34px auto 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:34px;padding:12px 0;
+}
+#product-showcase .showcase-orbit-slot{
+  width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;
+  animation:showcaseBobLarge 4.2s ease-in-out infinite;
+}
+#product-showcase .showcase-orbit-slot:nth-child(2){animation-delay:-1.4s;animation-duration:4.8s;transform:none}
+#product-showcase .showcase-orbit-slot:nth-child(3){animation-delay:-2.6s;animation-duration:5.2s}
+#product-showcase .showcase-orbit-slot:nth-child(1){animation-delay:-.5s}
+#product-showcase .showcase-orbit-ring{
+  width:clamp(220px,42vw,310px);padding:10px;
+  box-shadow:0 0 24px #a23bceaa,0 0 55px #9d42d977;
+}
+#product-showcase .showcase-orbit-inner{border-width:6px}
+#product-showcase .showcase-orbit-name{display:none!important}
+#product-showcase .showcase-orbit-link{margin-top:26px}
+@keyframes showcaseBobLarge{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-22px)}
+}
+@media(max-width:520px){
+ #product-showcase .showcase-orbit-stage{gap:28px;margin-top:26px}
+ #product-showcase .showcase-orbit-slot{max-width:290px}
+ #product-showcase .showcase-orbit-ring{width:min(72vw,270px);padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ #product-showcase .showcase-orbit-slot{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="sf-topbar"><a href="tel:+966112734444">☎ اتصل بنا والدعم الفني <bdi>+966112734444</bdi></a><span>🚚 شحن سريع لجميع مناطق المملكة</span><span>✦ أناقة • جودة • ثقة ✦</span></div>
