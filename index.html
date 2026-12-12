@@ -146,7 +146,7 @@
 <script>
 (()=> {
  const root=document.getElementById('product-showcase');
- if(!root || !window.supabaseClient) return;
+ if(!root || typeof supabaseClient === 'undefined') return;
  const slots=[...root.querySelectorAll('.showcase-orbit-slot')];
  const bubbles=root.querySelector('.showcase-bubbles');
  if(bubbles){for(let i=0;i<30;i++){const b=document.createElement('i');b.className='showcase-water-bubble';b.style.setProperty('--left',(Math.random()*100)+'%');b.style.setProperty('--size',(7+Math.random()*19)+'px');b.style.setProperty('--duration',(8+Math.random()*10)+'s');b.style.setProperty('--delay',(-Math.random()*16)+'s');bubbles.appendChild(b)}}
