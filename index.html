@@ -13,7 +13,7 @@
 .home-cat{padding:28px 16px;border:1px solid #76512e;border-radius:20px;background:linear-gradient(145deg,#1b102b,#0b0711);transition:.25s}.home-cat:hover{transform:translateY(-6px);border-color:#e9b94e;box-shadow:0 14px 35px #0007}.home-cat b{display:block;color:#e9b94e;font-size:20px;margin-bottom:8px}.home-cat span{color:#c8bfd4;font-size:14px}
 .home-note{margin:0 5% 65px;padding:35px;border:1px solid #6e4b2a;border-radius:22px;background:linear-gradient(110deg,#21152d,#0c0812);text-align:center}.home-note h2{color:#f0cf83;margin-bottom:10px}.home-note p{color:#c8bfd4;line-height:2}
 .site-footer{padding:35px 5%;text-align:center;border-top:1px solid #60452c;background:#08060d;color:#b8aec7}.site-footer strong{color:#e9b94e;font-size:22px}.site-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:18px}.site-footer a:hover{color:#e9b94e}
-.install-btn{display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1000;border:1px solid #ffe39a;background:linear-gradient(110deg,#8050b3,#b18a3d);color:#fff;padding:13px 25px;border-radius:30px;font:800 15px Cairo,sans-serif;box-shadow:0 8px 28px #000b;white-space:nowrap;cursor:pointer}.install-btn[hidden]{display:none}
+.install-btn{display:flex;position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:1000;width:58px;height:58px;align-items:center;justify-content:center;border:1px solid #ffe39a;background:linear-gradient(145deg,#8a24b4,#b18a3d);color:#fff;padding:0;border-radius:50%;font:900 25px Cairo,sans-serif;box-shadow:0 5px 24px #000b,0 0 18px #9a31c766;cursor:pointer;transition:transform .2s,box-shadow .2s}.install-btn:after{content:'تثبيت التطبيق';position:absolute;right:68px;top:50%;transform:translateY(-50%);padding:8px 12px;border:1px solid #b18a3d;border-radius:10px;background:#160d20;color:#f6d78a;font:800 12px Cairo,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}.install-btn:hover{transform:translateY(-50%) scale(1.08);box-shadow:0 7px 28px #000b,0 0 24px #b33be8}.install-btn:hover:after{opacity:1}.install-btn[hidden]{display:none}@media(max-width:760px){.install-btn{right:10px;width:50px;height:50px;font-size:22px}.install-btn:after{right:58px}}
 @media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:55px 6%;min-height:auto}.home-art{min-height:250px}.home-cat-grid{grid-template-columns:1fr}.home-note{margin-bottom:40px}}
 
 .product-showcase{padding:34px clamp(14px,4vw,58px) 54px;background:radial-gradient(ellipse at 75% 0%,#382044,#100a18 58%,#07050d);border-bottom:1px solid #9b743d}
@@ -64,7 +64,7 @@
 <section class="home-note"><h2>تسوق براحتك ومن غير تسجيل إجباري</h2><p>أضف المنتجات إلى سلتك، اكتب بيانات التوصيل، وأرسل الطلب إلى إدارة المتجر لمراجعته وتأكيده.<br>لا يوجد دفع إلكتروني داخل الموقع.</p></section>
 </main>
 <footer class="site-footer"><strong>👑 SAUDI FASHION</strong><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="#categories">الأقسام</a><a href="orders.html">طلباتي</a><a href="tel:+966112734444">اتصل بنا والدعم الفني: +966112734444</a></nav><small>جميع الحقوق محفوظة © 2026 SAUDI FASHION</small></footer>
-<button class="install-btn" id="install-app" type="button">⬇ تثبيت تطبيق SAUDI FASHION</button><div id="install-status" role="status" aria-live="polite" hidden></div>
+<button class="install-btn" id="install-app" type="button" aria-label="تثبيت تطبيق SAUDI FASHION" title="تثبيت التطبيق">⬇</button><div id="install-status" role="status" aria-live="polite" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script src="app.js"></script>
 <script>
 (()=> {
@@ -97,9 +97,9 @@
 
 <script>
 (()=>{const button=document.getElementById('install-app');let installPrompt=null;const installed=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(installed())button.hidden=true;
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;button.hidden=false;button.textContent='⬇ تثبيت تطبيق SAUDI FASHION'});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;button.hidden=false;button.textContent='⬇'});
 window.addEventListener('appinstalled',()=>{installPrompt=null;button.hidden=true});
-button.addEventListener('click',async()=>{if(installed()){button.hidden=true;return}if(installPrompt){const promptEvent=installPrompt;installPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==='accepted'){button.hidden=true}else{button.textContent='⬇ تثبيت تطبيق SAUDI FASHION'}}catch(error){alert('لم يكتمل التثبيت. افتح قائمة المتصفح وجرب خيار تثبيت التطبيق.')}return}
+button.addEventListener('click',async()=>{if(installed()){button.hidden=true;return}if(installPrompt){const promptEvent=installPrompt;installPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==='accepted'){button.hidden=true}else{button.textContent='⬇'}}catch(error){alert('لم يكتمل التثبيت. افتح قائمة المتصفح وجرب خيار تثبيت التطبيق.')}return}
 const ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(ua)){alert('لتثبيت التطبيق على iPhone: اضغط مشاركة في Safari، ثم اختر إضافة إلى الشاشة الرئيسية.')}else if(/Android/i.test(ua)){alert('لتثبيت التطبيق: افتح الموقع من متصفح Chrome، واضغط على ⋮ أعلى الشاشة، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إذا لم يظهر الخيار، حدّث الصفحة بعد التأكد أنك تستخدم Chrome.')}else{alert('افتح قائمة المتصفح وابحث عن «تثبيت التطبيق» أو «Install app».') }
 });
 })();
