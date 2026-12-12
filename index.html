@@ -1,193 +1,41 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080510">
-  <title>SAUDI FASHION | متجر الأزياء</title>
-  <meta name="description" content="اكتشف أحدث صيحات الموضة والأزياء">
-
-  <link rel="stylesheet" href="style.css">
-</head>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090610"><meta name="description" content="SAUDI FASHION — أناقة عصرية بلمسة فاخرة">
+<title>SAUDI FASHION | الرئيسية</title><link rel="stylesheet" href="style.css">
+<style>
+.home-hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:70px 7%;background:radial-gradient(circle at 20% 45%,#55207866,transparent 40%),linear-gradient(115deg,#090610,#160c20 55%,#090610);overflow:hidden}
+.home-copy .tag{color:#e9b94e;letter-spacing:3px;font-weight:800}.home-copy h1{font-size:clamp(42px,7vw,82px);line-height:1.1;margin:18px 0}.home-copy h1 span{display:block;color:#d6ad5b}.home-copy p{color:#c9bfd2;line-height:2;font-size:17px;max-width:560px;margin-bottom:28px}
+.home-art{min-height:380px;border:1px solid #9b743d66;border-radius:34px;background:linear-gradient(135deg,#1b102b99,#090610cc),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200') center/cover;box-shadow:0 25px 80px #0009;position:relative;transform:rotate(-2deg)}
+.home-art:after{content:'SAUDI FASHION';position:absolute;bottom:24px;right:25px;color:#f2d28a;font-weight:900;letter-spacing:4px;font-size:clamp(18px,3vw,30px)}
+.home-cats{padding:65px 5%;text-align:center}.home-cats h2{font-size:32px;margin:10px 0}.home-cats>p{color:#b8aec7}.home-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.home-cat{padding:28px 16px;border:1px solid #76512e;border-radius:20px;background:linear-gradient(145deg,#1b102b,#0b0711);transition:.25s}.home-cat:hover{transform:translateY(-6px);border-color:#e9b94e;box-shadow:0 14px 35px #0007}.home-cat b{display:block;color:#e9b94e;font-size:20px;margin-bottom:8px}.home-cat span{color:#c8bfd4;font-size:14px}
+.home-note{margin:0 5% 65px;padding:35px;border:1px solid #6e4b2a;border-radius:22px;background:linear-gradient(110deg,#21152d,#0c0812);text-align:center}.home-note h2{color:#f0cf83;margin-bottom:10px}.home-note p{color:#c8bfd4;line-height:2}
+.site-footer{padding:35px 5%;text-align:center;border-top:1px solid #60452c;background:#08060d;color:#b8aec7}.site-footer strong{color:#e9b94e;font-size:22px}.site-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:18px}.site-footer a:hover{color:#e9b94e}
+.install-btn{display:none;position:fixed;bottom:18px;left:18px;z-index:50;border:1px solid #e9b94e;background:#171020;color:#f4d47b;padding:12px 18px;border-radius:30px;font:700 14px Cairo, sans-serif;box-shadow:0 8px 25px #0009}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:55px 6%;min-height:auto}.home-art{min-height:250px}.home-cat-grid{grid-template-columns:1fr}.home-note{margin-bottom:40px}}
+</style></head>
 <body>
-
-<header class="header">
-  <a href="index.html" class="logo">
-    👑 SAUDI <span>FASHION</span>
-  </a>
-
-  <nav class="nav">
-    <a href="index.html">الرئيسية</a>
-    <a href="products.html">المنتجات</a>
-    <a href="cart.html">🛒 سلة المشتريات</a>
-  </nav>
-
-  <div class="header-actions">
-    <a href="products.html" class="header-btn">اكتشف البراندات ♛</a>
-    <button class="menu-btn" aria-label="القائمة">☰</button>
-  </div>
-</header>
-
+<header class="header"><a class="logo" href="index.html">👑 SAUDI <span>FASHION</span></a><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة <span class="cart-count">0</span></a></nav><div class="header-actions"><a class="header-btn" href="products.html">تسوق الآن</a></div></header>
 <main>
-
-  <section class="hero">
-    <div class="hero-content">
-      <span class="eyebrow">✦ COLLECTION 2026 ✦</span>
-
-      <h1>
-        SAUDI
-        <span>FASHION</span>
-      </h1>
-
-      <h2>أناقتك... بطابع عصري فاخر</h2>
-
-      <p>
-        اكتشف عالمًا من الأناقة والتميز.
-        تسوق أحدث الملابس بتصاميم عصرية.
-      </p>
-
-      <a href="products.html" class="main-button">
-        اكتشف الآن ♛
-      </a>
-    </div>
-
-    <div class="hero-crown">👑</div>
-  </section>
-
-  <section class="quick-links">
-
-    <a href="products.html" class="quick-card">
-      <span class="quick-icon">💎</span>
-      <div>
-        <h3>اكتشف البراندات</h3>
-        <p>أناقة فاخرة ومميزة</p>
-      </div>
-      <span class="arrow">❮</span>
-    </a>
-
-    <a href="products.html" class="quick-card">
-      <span class="quick-icon">👕</span>
-      <div>
-        <h3>اكتشف الأصناف</h3>
-        <p>جميع الأقسام</p>
-      </div>
-      <span class="arrow">❮</span>
-    </a>
-
-    <a href="https://wa.me/966112734444" class="quick-card">
-      <span class="quick-icon">🟢</span>
-      <div>
-        <h3>اطلب واتساب</h3>
-        <p>تواصل معنا الآن</p>
-      </div>
-      <span class="arrow">❮</span>
-    </a>
-
-  </section>
-
-  <section class="welcome-section">
-
-    <div class="welcome-banner">
-      <span class="welcome-crown">👑</span>
-
-      <h2>مرحبًا بك في</h2>
-      <h1>SAUDI FASHION</h1>
-
-      <p>تسوق بكل ثقة وأناقة</p>
-
-      <div class="welcome-features">
-        <div>🛡️<span>تسوق آمن</span></div>
-        <div>🚚<span>شحن سريع</span></div>
-        <div>⭐<span>جودة مميزة</span></div>
-      </div>
-    </div>
-
-    <div class="welcome-content">
-      <span class="section-tag">WELCOME TO OUR STORE</span>
-
-      <h2>اكتشف عالم الأناقة</h2>
-
-      <p>
-        كل ما تحتاجه من الأزياء العصرية
-        في مكان واحد.
-      </p>
-
-      <a href="products.html" class="main-button">
-        تسوق الآن 🛍️
-      </a>
-
-      <a href="cart.html" class="secondary-button">
-        عرض سلة المشتريات 🛒
-      </a>
-    </div>
-
-  </section>
-
-  <section class="categories">
-
-    <div class="section-heading">
-      <span>OUR COLLECTION</span>
-      <h2>اكتشف أقسامنا</h2>
-      <p>اختر القسم المفضل لديك</p>
-    </div>
-
-    <div class="category-grid">
-
-      <a href="products.html?category=men" class="category-card">
-        <div class="category-icon">👔</div>
-        <h3>ملابس رجالية</h3>
-        <span>اكتشف المجموعة ←</span>
-      </a>
-
-      <a href="products.html?category=women" class="category-card">
-        <div class="category-icon">👗</div>
-        <h3>ملابس نسائية</h3>
-        <span>اكتشف المجموعة ←</span>
-      </a>
-
-      <a href="products.html?category=kids" class="category-card">
-        <div class="category-icon">👕</div>
-        <h3>ملابس أطفال</h3>
-        <span>اكتشف المجموعة ←</span>
-      </a>
-
-    </div>
-
-  </section>
-
-  <section class="featured">
-    <span>SAUDI FASHION</span>
-    <h2>الأناقة تبدأ باختيارك</h2>
-    <p>اكتشف تشكيلتنا الجديدة الآن.</p>
-    <a href="products.html" class="main-button">
-      عرض جميع المنتجات
-    </a>
-  </section>
-
+<section class="home-hero"><div class="home-copy"><span class="tag">ELEGANCE • STYLE • QUALITY</span><h1>أناقتك<br><span>تستحق التميز</span></h1><p>اكتشف اختيارات متنوعة من الملابس والأحذية لكل أفراد العائلة. تصفح المنتجات، أضف اختياراتك إلى السلة، وأرسل طلبك بسهولة.</p><a class="main-button" href="products.html">اكتشف المنتجات ←</a></div><div class="home-art" role="img" aria-label="أجواء متجر أزياء أنيق"></div></section>
+<section class="home-cats"><span style="color:#e9b94e;letter-spacing:3px">OUR COLLECTION</span><h2>تسوق حسب القسم</h2><p>اختار القسم اللي يناسبك</p><div class="home-cat-grid">
+<a class="home-cat" href="products.html?category=ملابس رجالي"><b>👔 ملابس رجالي</b><span>اكتشف المجموعة</span></a>
+<a class="home-cat" href="products.html?category=كوتشيات رجالي"><b>👟 كوتشيات رجالي</b><span>اكتشف المجموعة</span></a>
+<a class="home-cat" href="products.html?category=ملابس حريمي"><b>👗 ملابس حريمي</b><span>اكتشف المجموعة</span></a>
+<a class="home-cat" href="products.html?category=كوتشيات حريمي"><b>👠 كوتشيات حريمي</b><span>اكتشف المجموعة</span></a>
+<a class="home-cat" href="products.html?category=ملابس أطفال"><b>🧒 ملابس أطفال</b><span>اكتشف المجموعة</span></a>
+<a class="home-cat" href="products.html?category=كوتشيات أطفال"><b>👟 كوتشيات أطفال</b><span>اكتشف المجموعة</span></a>
+</div></section>
+<section class="home-note"><h2>تسوق براحتك ومن غير تسجيل إجباري</h2><p>أضف المنتجات إلى سلتك، اكتب بيانات التوصيل، وأرسل الطلب إلى إدارة المتجر لمراجعته وتأكيده.<br>لا يوجد دفع إلكتروني داخل الموقع.</p></section>
 </main>
-
-<footer class="footer">
-
-  <h2>👑 SAUDI FASHION</h2>
-
-  <p>أناقتك تستحق الأفضل.</p>
-
-  <div class="footer-links">
-    <a href="index.html">الرئيسية</a>
-    <a href="products.html">المنتجات</a>
-    <a href="cart.html">السلة</a>
-    <a href="https://wa.me/966112734444">تواصل معنا</a>
-  </div>
-
-  <p class="copyright">
-    جميع الحقوق محفوظة © 2026 SAUDI FASHION
-  </p>
-
-</footer>
-
+<footer class="site-footer"><strong>👑 SAUDI FASHION</strong><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="tel:+966112734444">الدعم الفني: 966112734444</a></nav><small>جميع الحقوق محفوظة © 2026 SAUDI FASHION</small></footer>
+<button class="install-btn" id="install-app">تثبيت SAUDI FASHION</button>
 <script src="app.js"></script>
-
-</body>
-</html>
+<script>
+let installPrompt;const installButton=document.getElementById('install-app');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.style.display='block'});
+installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none'});
+</script>
+</body></html>
