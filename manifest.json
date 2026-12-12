@@ -1,0 +1,14 @@
+
+{
+  "name": "SAUDI FASHION",
+  "short_name": "SAUDI FASHION",
+  "description": "متجر سعودي للأزياء والملابس",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f7f4",
+  "theme_color": "#151515",
+  "lang": "ar",
+  "dir": "rtl"
+}
