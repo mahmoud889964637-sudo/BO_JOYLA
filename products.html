@@ -4,44 +4,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080510">
 <title>المنتجات | SAUDI FASHION</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.products-page{padding:45px 7%}
-.products-title{text-align:center;margin-bottom:30px}
-.products-title h1{font-size:32px}
-.products-title p{color:#777}
-.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
-.filters button{padding:10px 22px;border:1px solid #ddd;background:white;border-radius:25px;cursor:pointer;font-family:inherit}
-.filters button.active,.filters button:hover{background:#c39a58;color:white}
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px #0000000c;transition:.3s}
-.product-card:hover{transform:translateY(-5px)}
-.product-card img{width:100%;height:280px;object-fit:cover}
-.product-info{padding:17px}
-.product-info h3{margin-bottom:8px}
-.product-price{color:#b58a49;font-weight:900;font-size:19px}
-.product-info button{width:100%;margin-top:13px;padding:11px;background:#151515;color:white;border:0;border-radius:5px;cursor:pointer;font-family:inherit}
-.product-info button:hover{background:#c39a58}
-@media(max-width:700px){.product-grid{grid-template-columns:repeat(2,1fr)}.product-card img{height:190px}}
-@media(max-width:420px){.product-grid{grid-template-columns:1fr}}
+.products-page {
+  padding: 55px 5%;
+  min-height: 70vh;
+}
+
+.products-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.products-title span {
+  color: #e9b94e;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.products-title h1 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.products-title p {
+  color: #b8aec7;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.filters button {
+  padding: 11px 25px;
+  border: 1px solid #7025a5;
+  background: #130c20;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: linear-gradient(110deg,#6500d9,#a000ff);
+  border-color: #a43cff;
+  box-shadow: 0 0 18px #8000ff55;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: linear-gradient(145deg,#1b102b,#090610);
+  border: 1px solid #542080;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  border-color: #a43cff;
+  box-shadow: 0 0 25px #8300ff44;
+}
+
+.product-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  color: #e9b94e;
+  font-weight: 900;
+  font-size: 21px;
+}
+
+.product-info button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: linear-gradient(110deg,#6500d9,#a000ff);
+  color: white;
+  border: 0;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.product-info button:hover {
+  box-shadow: 0 0 20px #9000ff77;
+}
+
+.empty-products {
+  text-align: center;
+  color: #b8aec7;
+  padding: 40px;
+  grid-column: 1/-1;
+}
+
+@media(max-width:750px) {
+  .product-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+  }
+
+  .product-card img {
+    height: 200px;
+  }
+
+  .products-page {
+    padding: 40px 4%;
+  }
+}
+
+@media(max-width:420px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 270px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header class="header">
-<a href="index.html" class="logo">SAUDI <span>FASHION</span></a>
+<a href="index.html" class="logo">👑 SAUDI <span>FASHION</span></a>
+
 <nav>
 <a href="index.html">🏠 الرئيسية</a>
 <a href="products.html">🛍️ المنتجات</a>
 <a href="cart.html">🛒 السلة <span class="cart-count">0</span></a>
 </nav>
+
 </header>
 
 <main class="products-page">
+
 <div class="products-title">
+<span>SAUDI FASHION COLLECTION</span>
 <h1>✨ اكتشف مجموعتنا</h1>
-<p>أحدث صيحات الموضة والأناقة</p>
+<p>أناقة مختلفة... واختيارات تناسب ذوقك</p>
 </div>
 
 <div class="filters">
@@ -52,16 +183,25 @@
 </div>
 
 <div class="product-grid" id="product-grid"></div>
+
 </main>
 
 <footer class="footer">
-<h3>SAUDI FASHION</h3>
+<h2>👑 SAUDI FASHION</h2>
 <p>أناقتك تستحق الأفضل ✨</p>
+<div class="footer-links">
+<a href="index.html">الرئيسية</a>
+<a href="products.html">المنتجات</a>
+<a href="cart.html">السلة</a>
+<a href="https://wa.me/966112734444">واتساب</a>
+</div>
+<p>جميع الحقوق محفوظة © 2026</p>
 </footer>
 
 <script src="app.js"></script>
+
 <script>
-const products=[
+const products = [
 {id:"p1",name:"قميص رجالي أنيق",price:120,category:"men",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"},
 {id:"p2",name:"تيشيرت رجالي",price:75,category:"men",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
 {id:"p3",name:"فستان نسائي أنيق",price:190,category:"women",image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
@@ -70,26 +210,43 @@ const products=[
 {id:"p6",name:"طقم أطفال أنيق",price:95,category:"kids",image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600"}
 ];
 
-function displayProducts(list){
-const grid=document.getElementById("product-grid");
-grid.innerHTML=list.map(p=>`
-<div class="product-card">
-<img src="${p.image}" alt="${p.name}">
-<div class="product-info">
-<h3>${p.name}</h3>
-<div class="product-price">${p.price} ر.س</div>
-<button onclick='addToCart(${JSON.stringify(p)})'>🛒 أضف إلى السلة</button>
-</div>
-</div>`).join("");
+function displayProducts(list) {
+  const grid = document.getElementById("product-grid");
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-products">لا توجد منتجات في هذا القسم.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="product-price">${p.price} ر.س</div>
+        <button onclick='addToCart(${JSON.stringify(p)})'>
+          🛒 أضف إلى السلة
+        </button>
+      </div>
+    </div>
+  `).join("");
 }
 
-function filterProducts(category,button){
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-displayProducts(category==="all"?products:products.filter(p=>p.category===category));
+function filterProducts(category, button) {
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  displayProducts(
+    category === "all"
+      ? products
+      : products.filter(p => p.category === category)
+  );
 }
 
 displayProducts(products);
 </script>
+
 </body>
 </html>
