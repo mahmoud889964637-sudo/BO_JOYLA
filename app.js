@@ -1,72 +1,87 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // تحديث عدد المنتجات في السلة
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem("saudi_cart") || "[]");
-    document.querySelectorAll(".cart-count").forEach(el => {
-      el.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  // تشغيل التطبيق وتجهيز التخزين
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("Service Worker:", error));
     });
   }
 
-  // إضافة منتج للسلة
-  window.addToCart = function(product) {
-    let cart = JSON.parse(localStorage.getItem("saudi_cart") || "[]");
+  function getCart() {
+    try {
+      return JSON.parse(localStorage.getItem("saudi_cart") || "[]");
+    } catch {
+      return [];
+    }
+  }
 
+  function saveCart(cart) {
+    localStorage.setItem("saudi_cart", JSON.stringify(cart));
+  }
+
+  function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    document.querySelectorAll(".cart-count").forEach(element => {
+      element.textContent = count;
+    });
+  }
+
+  // إضافة منتج
+  window.addToCart = function(product) {
+    const cart = getCart();
     const existing = cart.find(item => item.id === product.id);
 
     if (existing) {
       existing.quantity += 1;
     } else {
-      cart.push({
-        ...product,
-        quantity: 1
-      });
+      cart.push({ ...product, quantity: 1 });
     }
 
-    localStorage.setItem("saudi_cart", JSON.stringify(cart));
-
+    saveCart(cart);
     updateCartCount();
-    alert("🛍️ تمت إضافة المنتج إلى سلة التسوق بنجاح!");
+    alert("🛍️ تمت إضافة المنتج إلى السلة!");
   };
 
-  // حذف منتج من السلة
+  // حذف منتج
   window.removeFromCart = function(id) {
-    let cart = JSON.parse(localStorage.getItem("saudi_cart") || "[]");
-    cart = cart.filter(item => item.id !== id);
-    localStorage.setItem("saudi_cart", JSON.stringify(cart));
+    const cart = getCart().filter(item => item.id !== id);
+    saveCart(cart);
     location.reload();
   };
 
-  // تغيير كمية المنتج
+  // تغيير الكمية
   window.changeQuantity = function(id, amount) {
-    let cart = JSON.parse(localStorage.getItem("saudi_cart") || "[]");
-
+    const cart = getCart();
     const item = cart.find(product => product.id === id);
 
     if (item) {
       item.quantity += amount;
 
       if (item.quantity <= 0) {
-        cart = cart.filter(product => product.id !== id);
+        const index = cart.indexOf(item);
+        cart.splice(index, 1);
       }
     }
 
-    localStorage.setItem("saudi_cart", JSON.stringify(cart));
+    saveCart(cart);
     location.reload();
   };
 
-  // إظهار المنتجات في السلة
+  // عرض السلة
   window.renderCart = function() {
     const container = document.getElementById("cart-items");
     const totalElement = document.getElementById("cart-total");
 
     if (!container || !totalElement) return;
 
-    const cart = JSON.parse(localStorage.getItem("saudi_cart") || "[]");
+    const cart = getCart();
 
     if (cart.length === 0) {
-      container.innerHTML = "<p>🛒 سلتك فارغة حاليًا</p>";
+      container.innerHTML = '<div class="empty">🛒 سلتك فارغة حاليًا</div>';
       totalElement.textContent = "0 ر.س";
       return;
     }
@@ -78,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       return `
         <div class="cart-product">
-          <img src="${item.image}" alt="${item.name}">
+          <img src="${item.image}" alt="">
           <div>
             <h3>${item.name}</h3>
             <p>${item.price} ر.س</p>
