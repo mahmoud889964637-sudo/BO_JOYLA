@@ -13,7 +13,7 @@
 .home-cat{padding:28px 16px;border:1px solid #76512e;border-radius:20px;background:linear-gradient(145deg,#1b102b,#0b0711);transition:.25s}.home-cat:hover{transform:translateY(-6px);border-color:#e9b94e;box-shadow:0 14px 35px #0007}.home-cat b{display:block;color:#e9b94e;font-size:20px;margin-bottom:8px}.home-cat span{color:#c8bfd4;font-size:14px}
 .home-note{margin:0 5% 65px;padding:35px;border:1px solid #6e4b2a;border-radius:22px;background:linear-gradient(110deg,#21152d,#0c0812);text-align:center}.home-note h2{color:#f0cf83;margin-bottom:10px}.home-note p{color:#c8bfd4;line-height:2}
 .site-footer{padding:35px 5%;text-align:center;border-top:1px solid #60452c;background:#08060d;color:#b8aec7}.site-footer strong{color:#e9b94e;font-size:22px}.site-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:18px}.site-footer a:hover{color:#e9b94e}
-.install-btn{display:none;position:fixed;bottom:18px;left:18px;z-index:50;border:1px solid #e9b94e;background:#171020;color:#f4d47b;padding:12px 18px;border-radius:30px;font:700 14px Cairo, sans-serif;box-shadow:0 8px 25px #0009}
+.install-btn{display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1000;border:1px solid #ffe39a;background:linear-gradient(110deg,#8050b3,#b18a3d);color:#fff;padding:13px 25px;border-radius:30px;font:800 15px Cairo,sans-serif;box-shadow:0 8px 28px #000b;white-space:nowrap;cursor:pointer}.install-btn[hidden]{display:none}
 @media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:55px 6%;min-height:auto}.home-art{min-height:250px}.home-cat-grid{grid-template-columns:1fr}.home-note{margin-bottom:40px}}
 </style></head>
 <body>
@@ -31,11 +31,15 @@
 <section class="home-note"><h2>تسوق براحتك ومن غير تسجيل إجباري</h2><p>أضف المنتجات إلى سلتك، اكتب بيانات التوصيل، وأرسل الطلب إلى إدارة المتجر لمراجعته وتأكيده.<br>لا يوجد دفع إلكتروني داخل الموقع.</p></section>
 </main>
 <footer class="site-footer"><strong>👑 SAUDI FASHION</strong><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="tel:+966112734444">الدعم الفني: 966112734444</a></nav><small>جميع الحقوق محفوظة © 2026 SAUDI FASHION</small></footer>
-<button class="install-btn" id="install-app">تثبيت SAUDI FASHION</button>
+<button class="install-btn" id="install-app" type="button">⬇ تثبيت تطبيق SAUDI FASHION</button><div id="install-status" role="status" aria-live="polite" hidden></div>
 <script src="app.js"></script>
 <script>
-let installPrompt;const installButton=document.getElementById('install-app');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.style.display='block'});
-installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none'});
+(()=>{const button=document.getElementById('install-app');let installPrompt=null;const installed=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(installed())button.hidden=true;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;button.hidden=false;button.textContent='⬇ تثبيت تطبيق SAUDI FASHION'});
+window.addEventListener('appinstalled',()=>{installPrompt=null;button.hidden=true});
+button.addEventListener('click',async()=>{if(installed()){button.hidden=true;return}if(installPrompt){const promptEvent=installPrompt;installPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==='accepted'){button.hidden=true}else{button.textContent='⬇ تثبيت تطبيق SAUDI FASHION'}}catch(error){alert('لم يكتمل التثبيت. افتح قائمة المتصفح وجرب خيار تثبيت التطبيق.')}return}
+const ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(ua)){alert('لتثبيت التطبيق على iPhone: اضغط مشاركة في Safari، ثم اختر إضافة إلى الشاشة الرئيسية.')}else if(/Android/i.test(ua)){alert('لتثبيت التطبيق: افتح الموقع من متصفح Chrome، واضغط على ⋮ أعلى الشاشة، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إذا لم يظهر الخيار، حدّث الصفحة بعد التأكد أنك تستخدم Chrome.')}else{alert('افتح قائمة المتصفح وابحث عن «تثبيت التطبيق» أو «Install app».') }
+});
+})();
 </script>
 </body></html>
