@@ -1,4 +1,4 @@
-const CACHE_NAME = "saudi-fashion-v9";
+const CACHE_NAME = "saudi-fashion-v10";
 const FILES_TO_CACHE = ["./","./index.html","./products.html","./cart.html","./checkout.html","./orders.html","./login.html","./admin.html","./style.css","./app.js","./supabase.js","./manifest.json","./icons/icon-192.svg","./icons/icon-512.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(FILES_TO_CACHE)));self.skipWaiting()});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim()});
