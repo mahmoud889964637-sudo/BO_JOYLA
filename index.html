@@ -16,18 +16,17 @@
 .install-btn{display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1000;border:1px solid #ffe39a;background:linear-gradient(110deg,#8050b3,#b18a3d);color:#fff;padding:13px 25px;border-radius:30px;font:800 15px Cairo,sans-serif;box-shadow:0 8px 28px #000b;white-space:nowrap;cursor:pointer}.install-btn[hidden]{display:none}
 @media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:55px 6%;min-height:auto}.home-art{min-height:250px}.home-cat-grid{grid-template-columns:1fr}.home-note{margin-bottom:40px}}
 
-.product-showcase{position:relative;min-height:min(690px,calc(100svh - 85px));overflow:hidden;background:radial-gradient(ellipse at 75% 50%,#382044,#100a18 58%,#07050d);border-bottom:1px solid #9b743d;isolation:isolate}
-.showcase-slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:45px 8%;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .8s ease,transform 1.2s ease,visibility .8s}
-.showcase-slide.active{opacity:1;visibility:visible;transform:scale(1)}
-.showcase-visual{height:min(540px,65vh);min-height:320px;display:flex;align-items:center;justify-content:center;border:1px solid #b28b4e66;border-radius:28px;background:linear-gradient(145deg,#fff,#e9e5e0);padding:22px;box-shadow:0 25px 80px #0009}
-.showcase-visual img{width:100%;height:100%;object-fit:contain;display:block}
-.showcase-copy{position:relative;z-index:2}.showcase-copy small{color:#e9b94e;letter-spacing:3px;font-weight:900}.showcase-copy h1{font-size:clamp(34px,5vw,66px);line-height:1.25;margin:18px 0;color:#fff}.showcase-copy p{color:#d0c6d8;line-height:2;font-size:17px;max-width:520px}.showcase-price{font-size:30px;font-weight:900;color:#f1cf80;margin:20px 0}.showcase-buy{display:inline-block;background:linear-gradient(110deg,#8050b3,#b18a3d);color:white;border:1px solid #e9c46a;border-radius:30px;padding:13px 30px;font-weight:900}
-.showcase-controls{position:absolute;bottom:24px;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px}.showcase-dot{width:10px;height:10px;border:0;border-radius:50%;background:#887b91;cursor:pointer;transition:.25s}.showcase-dot.active{width:30px;border-radius:10px;background:#e9b94e}.showcase-arrow{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #e9c46a88;background:#090610aa;color:#fff;font-size:24px;cursor:pointer}.showcase-prev{right:20px}.showcase-next{left:20px}.showcase-empty{min-height:430px;display:grid;place-items:center;text-align:center;color:#d0c6d8;padding:30px}
-@media(max-width:760px){.product-showcase{min-height:680px}.showcase-slide{grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:25px 8% 70px;align-content:center}.showcase-visual{height:clamp(250px,42vh,360px);min-height:0;padding:12px}.showcase-copy{text-align:center}.showcase-copy h1{font-size:30px;margin:8px 0}.showcase-copy p{font-size:14px;line-height:1.7;margin:auto}.showcase-price{font-size:23px;margin:8px 0}.showcase-buy{padding:10px 24px}.showcase-prev{right:8px}.showcase-next{left:8px}.showcase-arrow{width:36px;height:36px;font-size:20px}.showcase-controls{bottom:16px}}
-@media(prefers-reduced-motion:reduce){.showcase-slide{transition:none}}
+.product-showcase{padding:34px clamp(14px,4vw,58px) 54px;background:radial-gradient(ellipse at 75% 0%,#382044,#100a18 58%,#07050d);border-bottom:1px solid #9b743d}
+.showcase-heading{text-align:center;margin:0 auto 28px}.showcase-heading small{color:#e9b94e;letter-spacing:3px;font-weight:900}.showcase-heading h2{color:#fff;font-size:clamp(27px,4vw,42px);margin:8px 0}.showcase-heading p{color:#c8bfd4}
+.showcase-slide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,55px);max-width:1180px;margin:0 auto 26px;padding:clamp(18px,3vw,34px);border:1px solid #b28b4e66;border-radius:28px;background:linear-gradient(125deg,#21152d,#100b18 70%);box-shadow:0 18px 55px #0008}
+.showcase-visual{height:clamp(280px,38vw,470px);display:flex;align-items:center;justify-content:center;border:1px solid #b28b4e66;border-radius:22px;background:linear-gradient(145deg,#fff,#e9e5e0);padding:18px;overflow:hidden}
+.showcase-visual img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}.showcase-slide:hover .showcase-visual img{transform:scale(1.035)}
+.showcase-copy{position:relative;z-index:2}.showcase-copy small{color:#e9b94e;letter-spacing:3px;font-weight:900}.showcase-copy h2{font-size:clamp(27px,4vw,48px);line-height:1.3;margin:15px 0;color:#fff}.showcase-copy p{color:#d0c6d8;line-height:2;font-size:16px}.showcase-price{font-size:29px;font-weight:900;color:#f1cf80;margin:18px 0}.showcase-buy{display:inline-block;background:linear-gradient(110deg,#8050b3,#b18a3d);color:white;border:1px solid #e9c46a;border-radius:30px;padding:12px 28px;font-weight:900}
+.showcase-empty{min-height:250px;display:grid;place-items:center;text-align:center;color:#d0c6d8;padding:30px}
+@media(max-width:760px){.product-showcase{padding:24px 13px 34px}.showcase-heading{margin-bottom:18px}.showcase-slide{grid-template-columns:1fr;gap:15px;margin-bottom:17px;padding:13px;border-radius:20px}.showcase-visual{height:clamp(230px,70vw,340px);padding:10px}.showcase-copy{text-align:center;padding:4px 8px 10px}.showcase-copy h2{font-size:25px;margin:7px 0}.showcase-copy p{font-size:13px;line-height:1.8}.showcase-price{font-size:23px;margin:8px 0}.showcase-buy{padding:10px 24px}}
 </style></head>
 <body>
-<header class="header"><a class="logo" href="index.html">👑 SAUDI <span>FASHION</span></a><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة <span class="cart-count">0</span></a></nav><div class="header-actions"><a class="header-btn" href="products.html">تسوق الآن</a></div></header>
+<header class="header"><a class="logo" href="index.html">👑 SAUDI <span>FASHION</span></a><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة <span class="cart-count">0</span></a><a href="orders.html">طلباتي</a></nav><div class="header-actions"><a class="header-btn" href="products.html">تسوق الآن</a></div></header>
 <main>
 <section class="product-showcase" id="product-showcase" aria-label="عرض المنتجات"><div class="showcase-empty">جاري تجهيز أحدث المنتجات...</div><button class="showcase-arrow showcase-prev" type="button" aria-label="المنتج السابق">›</button><button class="showcase-arrow showcase-next" type="button" aria-label="المنتج التالي">‹</button><div class="showcase-controls" id="showcase-controls"></div></section>
 <section class="home-cats"><span style="color:#e9b94e;letter-spacing:3px">OUR COLLECTION</span><h2>تسوق حسب القسم</h2><p>اختار القسم اللي يناسبك</p><div class="home-cat-grid">
@@ -40,54 +39,38 @@
 </div></section>
 <section class="home-note"><h2>تسوق براحتك ومن غير تسجيل إجباري</h2><p>أضف المنتجات إلى سلتك، اكتب بيانات التوصيل، وأرسل الطلب إلى إدارة المتجر لمراجعته وتأكيده.<br>لا يوجد دفع إلكتروني داخل الموقع.</p></section>
 </main>
-<footer class="site-footer"><strong>👑 SAUDI FASHION</strong><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="tel:+966112734444">الدعم الفني: 966112734444</a></nav><small>جميع الحقوق محفوظة © 2026 SAUDI FASHION</small></footer>
+<footer class="site-footer"><strong>👑 SAUDI FASHION</strong><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="orders.html">طلباتي</a><a href="tel:+966112734444">الدعم الفني: 966112734444</a></nav><small>جميع الحقوق محفوظة © 2026 SAUDI FASHION</small></footer>
 <button class="install-btn" id="install-app" type="button">⬇ تثبيت تطبيق SAUDI FASHION</button><div id="install-status" role="status" aria-live="polite" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script src="app.js"></script>
 <script>
 (()=> {
  const root=document.getElementById('product-showcase');
- const dots=document.getElementById('showcase-controls');
  if(!root || !window.supabase) return;
- let items=[],index=0,timer=null;
- function makeSlide(p,i){
-  const slide=document.createElement('article');
-  slide.className='showcase-slide'+(i===0?' active':'');
-  const visual=document.createElement('div'); visual.className='showcase-visual';
-  const img=document.createElement('img'); img.src=p.image_url; img.alt=p.name||'منتج'; if(i) img.loading='lazy'; else img.fetchPriority='high';
-  visual.appendChild(img);
-  const copy=document.createElement('div'); copy.className='showcase-copy';
-  const tag=document.createElement('small'); tag.textContent='SAUDI FASHION • COLLECTION';
-  const title=document.createElement('h1'); title.textContent=p.name||'منتج مميز';
-  const desc=document.createElement('p'); desc.textContent=p.description||'اختيار مميز من مجموعة SAUDI FASHION';
-  const price=document.createElement('div'); price.className='showcase-price'; price.textContent=Number(p.price||0).toFixed(2)+' ر.س';
-  const link=document.createElement('a'); link.className='showcase-buy'; link.href='products.html'; link.textContent='اكتشف المنتج ←';
-  copy.append(tag,title,desc,price,link); slide.append(visual,copy); return slide;
+ function makeCard(p){
+  const slide=document.createElement('article');slide.className='showcase-slide';
+  const visual=document.createElement('div');visual.className='showcase-visual';
+  const img=document.createElement('img');img.src=p.image_url;img.alt=p.name||'منتج';img.loading='lazy';visual.appendChild(img);
+  const copy=document.createElement('div');copy.className='showcase-copy';
+  const tag=document.createElement('small');tag.textContent='SAUDI FASHION • COLLECTION';
+  const title=document.createElement('h2');title.textContent=p.name||'منتج مميز';
+  const desc=document.createElement('p');desc.textContent=p.description||'اختيار مميز من مجموعة SAUDI FASHION';
+  const price=document.createElement('div');price.className='showcase-price';price.textContent=Number(p.price||0).toFixed(2)+' ر.س';
+  const link=document.createElement('a');link.className='showcase-buy';link.href='products.html';link.textContent='اكتشف المنتج ←';
+  copy.append(tag,title,desc,price,link);slide.append(visual,copy);return slide;
  }
- function draw(){
-  root.querySelectorAll('.showcase-slide').forEach((el,i)=>el.classList.toggle('active',i===index));
-  dots.innerHTML='';
-  items.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='showcase-dot'+(i===index?' active':'');b.setAttribute('aria-label','عرض المنتج '+(i+1));b.addEventListener('click',()=>go(i));dots.appendChild(b)});
- }
- function restart(){clearInterval(timer);if(items.length>1)timer=setInterval(()=>{index=(index+1)%items.length;draw()},5200)}
- function go(n){index=(n+items.length)%items.length;draw();restart()}
  async function start(){
   try{
    const {data,error}=await supabaseClient.from('products').select('id,name,description,price,image_url').eq('is_active',true).gt('stock',0).not('image_url','is',null).order('created_at',{ascending:false}).limit(8);
-   if(error) throw error;
-   items=(data||[]).filter(x=>x.image_url);
-   if(!items.length){root.innerHTML='<div class="showcase-empty">أضف منتجات بصورها من لوحة الإدارة لتظهر هنا في شاشة العرض.</div>';return}
-   root.querySelector('.showcase-empty')?.remove();
-   items.forEach((p,i)=>root.insertBefore(makeSlide(p,i),root.querySelector('.showcase-prev')));
-   draw();restart();
-  }catch(e){console.error('Product showcase:',e);root.innerHTML='<div class="showcase-empty">تعذر تحميل شاشة المنتجات الآن. يمكنك تصفح المنتجات من القائمة.</div>'}
+   if(error)throw error;const items=(data||[]).filter(x=>x.image_url);
+   if(!items.length){root.innerHTML='<div class="showcase-empty">أضف منتجات بصورها من لوحة الإدارة لتظهر هنا.</div>';return}
+   root.innerHTML='<div class="showcase-heading"><small>SAUDI FASHION COLLECTION</small><h2>اختيارات مميزة ليك</h2><p>تصفح أحدث المنتجات — كل المنتجات ظاهرة تحت بعض</p></div>';
+   items.forEach(p=>root.appendChild(makeCard(p)));
+  }catch(e){console.error('Product showcase:',e);root.innerHTML='<div class="showcase-empty">تعذر تحميل المنتجات الآن. يمكنك تصفح المنتجات من القائمة.</div>'}
  }
- root.querySelector('.showcase-prev').addEventListener('click',()=>go(index-1));
- root.querySelector('.showcase-next').addEventListener('click',()=>go(index+1));
- root.addEventListener('mouseenter',()=>clearInterval(timer));
- root.addEventListener('mouseleave',restart);
  start();
 })();
 </script>
+
 <script>
 (()=>{const button=document.getElementById('install-app');let installPrompt=null;const installed=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(installed())button.hidden=true;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;button.hidden=false;button.textContent='⬇ تثبيت تطبيق SAUDI FASHION'});
