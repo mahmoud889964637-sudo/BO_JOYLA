@@ -103,7 +103,7 @@
    const {data,error}=await supabaseClient.from('products').select('id,name,description,price,image_url').eq('is_active',true).gt('stock',0).not('image_url','is',null).order('created_at',{ascending:false}).limit(8);
    if(error)throw error;const items=(data||[]).filter(x=>x.image_url);
    if(!items.length){root.innerHTML='<div class="showcase-empty">أضف منتجات بصورها من لوحة الإدارة لتظهر هنا.</div>';return}
-   root.innerHTML='<div class="showcase-heading"><small>SAUDI FASHION COLLECTION</small><h2>اختيارات مميزة ليك</h2><p>منتجات بتتحرك تلقائيًا — اسحب أو استخدم الأسهم للتصفح</p></div><div class="showcase-track" id="showcase-track"></div><div class="showcase-dots" id="showcase-dots" aria-label="التنقل بين المنتجات"></div>';
+   root.innerHTML='<div class="showcase-heading"><small>SAUDI FASHION COLLECTION</small><h2>اختيارات مميزة ليك</h2><p>منتجات بتتحرك تلقائيًا — اسحب أو استخدم الأسهم للتصفح</p></div><div class="showcase-track" id="showcase-track"></div><div class="showcase-dots" id="showcase-dots" aria-label="التنقل بين المنتجات"></div><button class="showcase-arrow showcase-prev" type="button" aria-label="المنتج السابق">›</button><button class="showcase-arrow showcase-next" type="button" aria-label="المنتج التالي">‹</button>';
    const track=root.querySelector('#showcase-track'),dots=root.querySelector('#showcase-dots');
    items.forEach((p,i)=>{const card=makeCard(p);card.classList.toggle('is-active',i===0);track.appendChild(card);const dot=document.createElement('button');dot.type='button';dot.className='showcase-dot'+(i===0?' active':'');dot.setAttribute('aria-label','عرض المنتج '+(i+1));dot.addEventListener('click',()=>show(i));dots.appendChild(dot)});
    let current=0,timer;
