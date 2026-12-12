@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلة التسوق | SAUDI FASHION</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cart-page{max-width:950px;margin:45px auto;padding:20px}
+.cart-title{text-align:center;margin-bottom:35px}
+.cart-product{display:flex;align-items:center;gap:20px;background:white;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 3px 15px #00000008}
+.cart-product img{width:110px;height:110px;object-fit:cover;border-radius:8px}
+.cart-product h3{margin-bottom:8px}
+.cart-product p{color:#b58a49;font-weight:bold}
+.cart-product button{padding:6px 12px;border:0;border-radius:5px;cursor:pointer;margin:5px 3px;font-family:inherit}
+.cart-summary{background:white;padding:25px;border-radius:12px;margin-top:25px}
+.cart-total{font-size:25px;font-weight:900;color:#b58a49;margin:15px 0}
+.checkout{display:block;text-align:center;background:#c39a58;color:white;padding:15px;border-radius:7px;font-weight:bold}
+.empty{text-align:center;padding:40px;background:white;border-radius:12px}
+@media(max-width:500px){.cart-product{flex-wrap:wrap}.cart-product img{width:85px;height:85px}}
+</style>
+</head>
+<body>
+
+<header class="header">
+<a href="index.html" class="logo">SAUDI <span>FASHION</span></a>
+<nav>
+<a href="index.html">🏠 الرئيسية</a>
+<a href="products.html">🛍️ المنتجات</a>
+<a href="cart.html">🛒 السلة</a>
+</nav>
+</header>
+
+<main class="cart-page">
+<div class="cart-title">
+<h1>🛒 سلة مشترياتك</h1>
+<p>راجع منتجاتك قبل إتمام الطلب</p>
+</div>
+
+<div id="cart-items"></div>
+
+<div class="cart-summary" id="cart-summary">
+<h2>ملخص الطلب</h2>
+<p>الإجمالي:</p>
+<div class="cart-total" id="cart-total">0 ر.س</div>
+<a href="checkout.html" class="checkout">إتمام الطلب ←</a>
+</div>
+</main>
+
+<footer class="footer">
+<h3>SAUDI FASHION</h3>
+<p>شكرًا لاختيارك متجرنا ❤️</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const originalRenderCart=window.renderCart;
+
+window.renderCart=function(){
+originalRenderCart();
+
+const cart=JSON.parse(localStorage.getItem("saudi_cart")||"[]");
+const summary=document.getElementById("cart-summary");
+
+if(cart.length===0){
+summary.style.display="none";
+}
+};
+
+window.renderCart();
+</script>
+</body>
+</html>
