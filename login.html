@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول الإدارة | SAUDI FASHION</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.login-page{
+min-height:75vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px;
+}
+.login-box{
+width:100%;
+max-width:430px;
+background:white;
+padding:35px;
+border-radius:15px;
+box-shadow:0 8px 30px #00000010;
+}
+.login-box h1{text-align:center;margin-bottom:10px}
+.login-box>p{text-align:center;color:#777;margin-bottom:25px}
+.login-box label{display:block;font-weight:bold;margin:15px 0 7px}
+.login-box input{
+width:100%;
+padding:14px;
+border:1px solid #ddd;
+border-radius:7px;
+font-family:inherit;
+}
+.login-box button{width:100%;margin-top:22px}
+#login-message{text-align:center;margin-top:15px;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="header">
+<a href="index.html" class="logo">SAUDI <span>FASHION</span></a>
+<a href="index.html">العودة للمتجر 🏠</a>
+</header>
+
+<main class="login-page">
+<section class="login-box">
+<h1>🔐 دخول الإدارة</h1>
+<p>تسجيل الدخول إلى حساب إدارة المتجر</p>
+
+<form id="login-form">
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" required placeholder="البريد الإلكتروني">
+
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" required placeholder="كلمة المرور">
+
+<button type="submit" class="main-button">تسجيل الدخول</button>
+</form>
+
+<div id="login-message"></div>
+</section>
+</main>
+
+<footer class="footer">
+<h3>SAUDI FASHION</h3>
+<p>لوحة إدارة المتجر</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+document.getElementById("login-form").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const message=document.getElementById("login-message");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+message.textContent="جارٍ تسجيل الدخول...";
+
+try{
+const {data,error}=await supabaseClient.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+if(error) throw error;
+
+message.textContent="تم تسجيل الدخول بنجاح ✅";
+
+setTimeout(()=>{
+window.location.href="admin.html";
+},1000);
+
+}catch(error){
+message.textContent="تعذر تسجيل الدخول: "+error.message;
+}
+});
+</script>
+
+</body>
+</html>
